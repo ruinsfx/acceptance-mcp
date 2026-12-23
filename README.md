@@ -1,0 +1,2 @@
+# acceptance-mcp
+acceptance-mcp
