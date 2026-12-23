@@ -1,0 +1,52 @@
+# DRAFT — app.id is written by `forge create`; replace the placeholder
+# after creating the app, keep everything else.
+# NOTE: from 2027-01-05 rovo:mcp apps must also define app.rovo metadata
+# (official docs); not required for the 2026-12-22 Codegeist deadline.
+modules:
+  rovo:mcp:
+    - key: acceptance-mcp
+      name: Acceptance MCP
+      tools:
+        - generate-acceptance-checklist
+        - risk-scan
+  action:
+    - key: generate-acceptance-checklist
+      name: Generate acceptance checklist
+      function: generateChecklist
+      actionVerb: GET
+      description: >
+        Given a Jira issue key, returns an evidence-based acceptance
+        checklist: known facts, unconfirmed questions, and per-check
+        evidence requirements.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: "The Jira issue key, for example KAN-1"
+    - key: risk-scan
+      name: Risk scan
+      function: riskScanTool
+      actionVerb: GET
+      description: >
+        Given a Jira issue key, scans the issue for delivery risks:
+        missing acceptance criteria, vague wording, no measurable target,
+        claimed urgency.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: "The Jira issue key, for example KAN-1"
+  function:
+    - key: generateChecklist
+      handler: index.generateChecklist
+    - key: riskScanTool
+      handler: index.riskScanTool
+permissions:
+  scopes:
+    - read:jira-work
+app:
+  runtime:
+    name: nodejs24.x
+  id: <your app id>
